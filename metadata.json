@@ -1,0 +1,6 @@
+{
+  "name": "CalmBridge AI",
+  "description": "A personalised communication and well-being companion built for accessible expression, adaptive daily support, and transparent RAG guidance.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
