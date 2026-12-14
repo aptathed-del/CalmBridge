@@ -22,7 +22,7 @@ export default async function handler(req, res) {
   try {
     const ai = new GoogleGenAI({ apiKey });
     const response = await ai.models.generateContent({
-      model: 'gemini-2.5-flash',
+      model: 'gemini-3.5-flash-lite',
       contents: prompt,
       config: {
         systemInstruction: systemInstruction || undefined,
@@ -32,7 +32,7 @@ export default async function handler(req, res) {
 
     return res.status(200).json({
       text: response.text ?? '',
-      model: 'gemini-2.5-flash',
+      model: 'gemini-3.5-flash-lite',
     });
   } catch (err) {
     const message = err instanceof Error ? err.message : String(err);
