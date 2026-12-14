@@ -1,5 +1,4 @@
-import { GoogleGenAI, ThinkingLevel } from '@google/genai';
-import { AI_MODEL_CONFIG } from '../../src/backend/aiConfig';
+import { GoogleGenAI } from '@google/genai';
 
 export default async function handler(req: any, res: any) {
   if (req.method !== 'POST') {
@@ -18,26 +17,22 @@ export default async function handler(req: any, res: any) {
   const prompt = typeof body.prompt === 'string' ? body.prompt : '';
   const systemInstruction =
     typeof body.systemInstruction === 'string' ? body.systemInstruction : '';
-  const maxOutputTokens = Math.min(
-    Math.max(Number(body.maxOutputTokens) || AI_MODEL_CONFIG.maxOutputTokensByLength.medium, 50),
-    800
-  );
+  const maxOutputTokens = Math.min(Math.max(Number(body.maxOutputTokens) || 350, 50), 800);
 
   try {
     const ai = new GoogleGenAI({ apiKey });
     const response = await ai.models.generateContent({
-      model: AI_MODEL_CONFIG.chatModel,
+      model: 'gemini-2.5-flash',
       contents: prompt,
       config: {
         systemInstruction: systemInstruction || undefined,
         maxOutputTokens,
-        thinkingConfig: { thinkingLevel: ThinkingLevel.MINIMAL },
       },
     });
 
     return res.status(200).json({
       text: response.text ?? '',
-      model: AI_MODEL_CONFIG.chatModel,
+      model: 'gemini-2.5-flash',
     });
   } catch (err) {
     const message = err instanceof Error ? err.message : String(err);
