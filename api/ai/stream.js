@@ -31,7 +31,7 @@ export default async function handler(req, res) {
   try {
     const ai = new GoogleGenAI({ apiKey });
     const stream = await ai.models.generateContentStream({
-      model: 'gemini-2.5-flash',
+      model: 'gemini-3.5-flash-lite',
       contents: prompt,
       config: {
         systemInstruction: systemInstruction || undefined,
@@ -64,4 +64,5 @@ export default async function handler(req, res) {
       res.end();
     }
   }
-  }
+}
+
